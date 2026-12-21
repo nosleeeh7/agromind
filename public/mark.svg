@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <defs><linearGradient id="emerald" x2="100%" y2="100%"><stop stop-color="#17d69a"/><stop offset="1" stop-color="#078560"/></linearGradient></defs>
+  <rect x=".5" y=".5" width="39" height="39" rx="8" fill="url(#emerald)" stroke="#1bb48a"/>
+  <g transform="rotate(42 20 20)" fill="#031c19">
+    <path d="M19 14h2v17a1 1 0 0 1-2 0zm1-8q-5.6 5 0 9 5.6-4 0-9"/>
+    <path id="grain" d="M13 12q6 1 6 7-6 0-6-7m14 0q-6 1-6 7 6 0 6-7"/>
+    <use href="#grain" y="6"/>
+  </g>
+</svg>

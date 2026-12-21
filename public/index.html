@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgroMind | Field Assessment</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assessment.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M12 19h.01"/></symbol>
+    <symbol id="battery" viewBox="0 0 24 24"><rect x="2" y="6" width="18" height="12" rx="2"/><path d="M23 10v4M6 10v4m4-4v4m4-4v4"/></symbol>
+    <symbol id="sd" viewBox="0 0 24 24"><path d="M4 21V9l6-6h10v18zM11 7v3m5-3v3"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m8 8h2M12 20v2M2 12h2M5 5l1 1m12 12 1 1m0-14-1 1M6 18l-1 1"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3v18l14-9z"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1" fill="currentColor"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M3 3h14l4 4v14H3zM7 3v6h9V3M7 21v-7h10v7"/></symbol>
+    <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C9 8 5 10 5 15a7 7 0 1 0 14 0c0-5-4-7-7-13ZM9 15q0 2 2 3"/></symbol>
+    <symbol id="thermo" viewBox="0 0 24 24"><path d="M9 12.7V5a3 3 0 0 1 6 0v7.7a5 5 0 1 1-6 0ZM12 10v7"/><circle cx="12" cy="17" r="1" fill="currentColor"/></symbol>
+    <symbol id="archive" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/></symbol>
+    <symbol id="pdf" viewBox="0 0 24 24"><path d="M4 2h10l6 6v14H4zM14 2v6h6M8 12h8m-8 5h5"/></symbol>
+    <symbol id="csv" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="flask" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 20q-.5 1 1 1h14q1.5 0 1-1l-6-10V3M8 14h8"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap topbar">
+      <div class="identity">
+        <img src="mark.svg" width="40" height="40" alt="">
+        <div>
+          <div class="brand"><h1>AgroMind<span>.hmi</span></h1><span class="badge green">ESP32-S3</span></div>
+          <p>Mestiso 20 · Field Assessment Kit</p>
+        </div>
+      </div>
+      <div class="devices">
+        <div class="chip" id="connection"><i></i><svg><use href="#wifi"/></svg><b id="network">Checking ESP32</b></div>
+        <div class="chip" id="probe-health"><svg><use href="#wave"/></svg>Probes<b id="probe-count">— / 4</b></div>
+        <div class="chip" id="board"><b id="board-state">Waiting</b></div>
+        <div class="chip" id="power" hidden><svg><use href="#battery"/></svg><span>LiFePO4</span><b id="voltage">—</b></div>
+        <div class="chip" id="storage" hidden><svg><use href="#sd"/></svg>SD<b id="sd-state">—</b></div>
+      </div>
+      <button class="chip icon" id="theme" aria-label="Switch to light theme"><svg><use href="#moon"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to connect to the AgroMind server.</noscript>
+    <div class="workspace-bar">
+      <nav aria-label="Workspace">
+        <button id="mode-field" aria-controls="field-view" aria-pressed="true"><svg><use href="#flask"/></svg>Field Assessment</button>
+        <button id="mode-diagnostics" aria-controls="diagnostic-view" aria-pressed="false"><svg><use href="#wave"/></svg>Sensor Diagnostics</button>
+      </nav>
+      <div role="group" aria-label="Data source" class="source">
+        <button id="live" aria-pressed="true"><svg><use href="#wave"/></svg>Live</button>
+        <button id="demo" aria-pressed="false"><svg><use href="#flask"/></svg>Demo</button>
+      </div>
+    </div>
+    <div id="field-view" class="workspace">
+      <section class="panel setup" aria-labelledby="assessment-title">
+        <div class="heading">
+          <h2 id="assessment-title">Mestiso 20 <span class="variety">NSIC Rc 204H</span></h2>
+          <button id="assessment-history"><svg><use href="#archive"/></svg>Assessment history</button>
+        </div>
+        <div class="assessment-status">
+          <span id="assessment-source" class="badge green">Live</span>
+          <span id="assessment-status" role="status">Checking assessment availability…</span>
+        </div>
+        <form id="assessment-setup">
+          <div class="sample-fields">
+            <label>Water sample ID<input id="water-id" name="waterId" placeholder="e.g. W-01" required maxlength="60" pattern=".*\S.*" autocomplete="off"></label>
+            <label>Soil sample ID<input id="soil-id" name="soilId" placeholder="e.g. S-01" required maxlength="60" pattern=".*\S.*" autocomplete="off"></label>
+            <label>Field location<input id="assessment-location" name="location" placeholder="Site or plot name" required maxlength="100" pattern=".*\S.*" autocomplete="off"></label>
+            <label>Sample date<input id="assessment-date" name="date" type="date" required></label>
+          </div>
+          <div class="assessment-row">
+            <p>Use the same capsule for both samples. Confirm each of the six readings separately.</p>
+            <button class="primary" id="assessment-start" disabled><svg><use href="#play"/></svg>Start assessment</button>
+          </div>
+        </form>
+        <p id="assessment-meta" hidden></p>
+        <div class="stages" id="stages" aria-label="Replicate progress">
+          <div class="stage cyan" id="stage-water">
+            <div><svg><use href="#drop"/></svg><b>Water</b></div>
+            <ol aria-label="Water replicates"><li>1</li><li>2</li><li>3</li></ol>
+          </div>
+          <div class="stage green" id="stage-mud">
+            <div><svg><use href="#flask"/></svg><b>Paddy mud</b></div>
+            <ol aria-label="Mud replicates"><li>1</li><li>2</li><li>3</li></ol>
+          </div>
+        </div>
+        <div class="capture" id="capture" hidden>
+          <div id="capture-steps">
+            <strong id="capture-heading" role="status"></strong>
+            <p id="capture-instructions"></p>
+            <p id="capture-caution"></p>
+          </div>
+          <div class="capture-actions">
+            <div id="assessment-timer" role="timer" hidden><b id="remaining"></b><small id="timer-caption">Stabilizing</small></div>
+            <button class="primary" id="assessment-confirm"></button>
+            <button id="assessment-cancel">Cancel assessment</button>
+          </div>
+        </div>
+        <p id="assessment-issue" class="warning" role="alert"></p>
+        <p id="assessment-error" class="failure" role="alert"></p>
+        <div class="assessment-row" id="assessment-end" hidden>
+          <div id="assessment-downloads" class="download-actions"></div>
+          <button class="primary" id="assessment-finish"><svg><use href="#plus"/></svg>New Sample</button>
+        </div>
+      </section>
+      <section id="assessment-preview" aria-label="Diagnostic preview">
+        <div class="heading">
+          <h2><svg><use href="#wave"/></svg>Probe preview</h2>
+          <span id="preview-label">Diagnostic values only</span>
+        </div>
+        <div id="preview-readings" class="panel"></div>
+      </section>
+      <section id="assessment-result" aria-label="Assessment results" hidden></section>
+      <section id="assessment-guide" class="panel sampling-guide">
+        <div class="heading"><h2>Sampling sequence</h2><span id="capture-duration">30 seconds per reading</span></div>
+        <div class="guide-grid">
+          <div class="cyan"><h3>01 · Water</h3><p>Measure pH and temperature three times. Rinse the probes and reinsert them at the same position for each reading.</p></div>
+          <div class="green"><h3>02 · Paddy mud</h3><p>Empty, clean and dry the capsule. Insert all four probes directly into field-moist mud without adding water.</p></div>
+        </div>
+        <p>Allow about a minute between readings. Never force the glass electrode.</p>
+      </section>
+    </div>
+    <div id="diagnostic-view" class="workspace" hidden>
+    <div class="print-only" id="report"></div>
+    <section class="panel setup" aria-labelledby="setup-title">
+      <div class="heading">
+        <h2 id="setup-title"><span>1</span>Test Setup &amp; Sample Parameters</h2>
+        <span class="badge green">Sensor diagnostics</span>
+      </div>
+      <form id="setup">
+        <div class="grid triple">
+          <label>Target rice cultivar
+            <input id="cultivar" value="Mestiso 20 (NSIC Rc 204H)" readonly>
+          </label>
+          <label>Farm area (hectares)
+            <span class="control"><input type="number" id="area" value="1.0" min="0.1" step="any" required><span>Ha</span></span>
+          </label>
+          <label>Field ID / Location tag
+            <input id="field" required pattern=".*\S.*" value="FIELD-BANSALAN-01" placeholder="e.g. FIELD-BANSALAN-02" maxlength="100" autocomplete="off">
+          </label>
+        </div>
+        <div class="test-controls">
+          <label class="verify">
+            <input type="checkbox" role="switch" id="capsule" required>
+            <span>Soil Capsule Verification<small>Sample loaded and probes in position</small></span>
+          </label>
+          <div class="actions">
+            <button id="save-results" type="button" disabled><svg><use href="#save"/></svg>Save Results</button>
+            <button id="start-test" class="primary" disabled><svg><use href="#play"/></svg>Start Diagnostic Test</button>
+            <button id="new-sample" class="primary" type="button" hidden><svg><use href="#plus"/></svg>New Sample</button>
+            <button id="stop-test" class="danger" type="button" hidden><svg><use href="#stop"/></svg><span>Stop Test</span></button>
+          </div>
+        </div>
+      </form>
+      <div class="progress"><span id="message" role="status">Connecting to the server…</span><span id="timing"></span></div>
+      <p id="calibrate" hidden>Finish calibration before recording. <a href="http://192.168.4.1/" target="_blank" rel="noopener noreferrer">Open ESP32 calibration ↗</a></p>
+      <p id="error" class="failure" role="alert"></p>
+    </section>
+    <section aria-labelledby="telemetry">
+      <div class="heading">
+        <h2 id="telemetry"><span>2</span><b id="sensor-heading">Live Sensor Telemetry</b></h2>
+        <span id="timestamp">Awaiting sampling…</span>
+      </div>
+      <div id="sensors" class="grid sensors"></div>
+    </section>
+    <section aria-labelledby="evaluation">
+      <div class="heading">
+        <h2 id="evaluation"><span>3</span><b id="evaluation-title">Sensor Diagnostics</b></h2>
+        <span id="profile-label" class="badge green disclaimer">Mestiso 20</span>
+      </div>
+      <div id="diagnostics" class="grid triple assessment">
+        <article class="panel">
+          <h3>pH calibration</h3>
+          <strong id="ph-signal" class="diagnostic">Awaiting probe</strong>
+          <p id="ph-calibration"></p>
+          <small id="ph-note"></small>
+          <div class="stat">Slope <b id="ph-slope">—</b></div>
+        </article>
+        <article class="panel">
+          <h3>Moisture calibration</h3>
+          <strong id="moist-signal" class="diagnostic">Awaiting probe</strong>
+          <p id="moist-calibration"></p>
+          <small id="moist-note"></small>
+          <div class="stat">Signal deviation <b id="moist-deviation">—</b></div>
+        </article>
+        <article class="panel">
+          <h3>NPK signal</h3>
+          <strong id="npk-signal" class="diagnostic">Awaiting probe</strong>
+          <p id="npk-calibration"></p>
+          <small id="npk-note"></small>
+          <div class="stat">RS485 speed <b id="npk-baud">—</b></div>
+        </article>
+      </div>
+      <p id="research-note">Mestiso 20 assessment requires calibrated NPK values, separate soil and water pH measurements, and replicate samples. These readings alone cannot predict yield or suitability.</p>
+    </section>
+    <section class="panel operations" aria-labelledby="operations">
+      <div class="heading">
+        <h2 id="operations"><span>4</span>Storage &amp; Field Operations Hub</h2>
+        <span id="backup"></span>
+      </div>
+      <div class="grid triple">
+        <button class="blue" id="history"><span class="box"><svg><use href="#archive"/></svg></span><span>Test History<small>Saved results and drafts</small></span></button>
+        <button class="green" id="download-pdf" disabled><span class="box"><svg><use href="#pdf"/></svg></span><span>Download PDF<small>Diagnostic report</small></span></button>
+        <a class="violet" id="export" aria-disabled="true"><span class="box"><svg><use href="#csv"/></svg></span><span>Export CSV<small>All test measurements</small></span></a>
+      </div>
+    </section>
+    </div>
+  </main>
+  <footer>AgroMind On-Site Soil Assessment System <span>•</span> ESP32-S3 Field Unit</footer>
+  <dialog id="records" aria-labelledby="history-title">
+    <div class="heading"><h2 id="history-title">Test History</h2><button class="icon" aria-label="Close history" data-close><svg><use href="#close"/></svg></button></div>
+    <div id="history-list"></div>
+  </dialog>
+  <dialog id="save-dialog" aria-labelledby="save-title">
+    <div class="heading"><h2 id="save-title">Save Results</h2><button class="icon" aria-label="Close save dialog" data-close><svg><use href="#close"/></svg></button></div>
+    <form id="save-form">
+      <p id="save-description"></p>
+      <label>Test name<input id="name" maxlength="100" required pattern=".*\S.*" autocomplete="off" autofocus></label>
+      <p id="save-error" class="failure" role="alert"></p>
+      <button class="primary" id="confirm-save"><svg><use href="#save"/></svg>Save Results</button>
+    </form>
+  </dialog>
+  <div id="notification" role="status" hidden></div>
+  <dialog id="assessment-archive" aria-labelledby="archive-title">
+    <div class="heading">
+      <h2 id="archive-title">Assessment history</h2>
+      <button class="icon" aria-label="Close assessment history" data-close><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="assessment-list"></div>
+  </dialog>
+  <dialog id="cancel-check" aria-labelledby="cancel-title">
+    <h2 id="cancel-title">Cancel this assessment?</h2>
+    <p>Accepted readings will remain in history. You cannot resume a cancelled assessment.</p>
+    <form method="dialog"><button autofocus>Keep working</button><button class="cancel-action" id="cancel-accept">Cancel assessment</button></form>
+  </dialog>
+</body>
+</html>

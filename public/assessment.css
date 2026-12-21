@@ -1,0 +1,184 @@
+/* The mode and source controls stay in the same position in both workspaces. */
+.workspace { display:grid; gap:24px; min-width:0 }
+.workspace-bar, .workspace-bar nav, .assessment-row, .assessment-status,
+.stage, .stage>div, .stage ol, .capture, .download-actions, #cancel-check form {
+  display:flex; align-items:center; gap:10px
+}
+.workspace-bar, .assessment-row, .capture, .stage { justify-content:space-between }
+.workspace-bar { border-bottom:1px solid var(--edge); padding-bottom:12px }
+.workspace-bar nav { gap:22px }
+.workspace-bar nav button {
+  border:0; background:none; border-radius:0; color:var(--muted); padding-inline:2px;
+  position:relative; font-size:14px; letter-spacing:-.025em
+}
+.workspace-bar nav button[aria-pressed=true] { color:var(--accent) }
+.workspace-bar nav button[aria-pressed=true]::after {
+  content:''; position:absolute; inset:auto 0 -13px; height:2px; background:currentColor
+}
+.workspace-bar nav button:enabled:hover { color:var(--text) }
+.workspace-bar .source { color:var(--muted) }
+#assessment-title .variety {
+  width:auto; height:auto; padding:4px 8px; border-radius:4px; font-size:11px; font-weight:500
+}
+#assessment-history { min-height:34px; padding:6px 11px; font-size:12px }
+.assessment-status { color:var(--muted); align-items:baseline }
+.assessment-status .badge { white-space:nowrap }
+#assessment-meta { color:var(--muted); overflow-wrap:anywhere; margin-top:-6px }
+.sample-fields { display:grid; gap:var(--gap); grid-template-columns:1fr 1fr 1.4fr 1fr }
+.sample-fields label { min-width:0 }
+.sample-fields input::placeholder { color:var(--sub); opacity:.9 }
+.sample-fields input[type=date] { color-scheme:inherit }
+.assessment-row { gap:16px; flex-wrap:wrap }
+#assessment-setup .assessment-row { margin-top:18px }
+#field-view .primary { text-transform:uppercase; letter-spacing:.04em; min-height:44px; font-size:13px }
+#field-view .primary svg { width:15px }
+#field-view .assessment-row p, .sampling-guide p, .capture p, .report-overview p,
+#cancel-check p, .report-notes li { font:13px/1.55 var(--sans); color:var(--muted) }
+#field-view .assessment-row p { flex:1; min-width:200px }
+#assessment-issue:empty, #assessment-error:empty { display:none }
+#assessment-issue, #assessment-error { padding:10px 12px; border-left:2px solid currentColor; background:var(--raised); overflow-wrap:anywhere }
+#assessment-issue { font-size:13px }
+#assessment-end { padding-top:12px; border-top:1px solid var(--edge) }
+
+/* One linked row per sample type, with three independently confirmed replicates. */
+.stages, .guide-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap) }
+.stage {
+  background:var(--base); border:1px solid var(--edge); border-radius:9px;
+  padding:14px 16px; gap:20px; min-width:0
+}
+.stage.selected { background:color-mix(in srgb,var(--tone) 5%,var(--base)); border-color:color-mix(in srgb,var(--tone) 36%,var(--edge)) }
+.stage>div { gap:8px; color:var(--tone); font-size:14px }
+.stage>div svg { width:18px; height:18px }
+.stage ol { flex:1; position:relative; padding:0; margin:0; list-style:none; justify-content:space-between; max-width:62% }
+.stage ol::before { content:''; position:absolute; left:1px; right:1px; height:2px; background:var(--line) }
+.stage li {
+  position:relative; border-radius:50%; display:grid; place-items:center;
+  width:30px; height:30px; border:1px solid var(--line); color:var(--muted); background:var(--raised)
+}
+.stage li.current { color:var(--tone); border:2px solid; box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 12%,transparent); font-weight:800 }
+.stage li.accepted { background:var(--tone); color:var(--base); font-weight:bold; border-color:var(--tone) }
+.stage li.accepted::after {
+  content:''; position:absolute; right:-3px; bottom:0; border-radius:50%; width:12px; height:12px;
+  background:var(--panel); border:1px solid var(--tone)
+}
+.stage li.accepted::before {
+  content:''; position:absolute; width:6px; height:3px; border:solid var(--tone); border-width:0 0 2px 2px;
+  transform:rotate(-45deg); z-index:1; bottom:5px; right:0
+}
+.capture { padding-top:2px; gap:24px }
+#capture-steps { max-width:78ch }
+#capture-heading { font-size:19px; letter-spacing:-.025em; color:var(--tone) }
+#capture-instructions { margin:6px 0; color:var(--text); font-size:14px }
+#capture-caution { font-size:12px }
+.capture-actions { display:grid; gap:6px; min-width:255px; justify-items:stretch }
+#assessment-cancel { background:none; border:0; color:var(--muted); min-height:34px; padding:4px }
+#assessment-cancel:hover { color:var(--red) }
+#assessment-timer {
+  display:grid; align-content:center; text-align:center; border-radius:50%; width:124px; height:124px; margin:auto;
+  background:radial-gradient(closest-side,var(--panel) 88%,transparent 90%),conic-gradient(var(--tone) var(--remaining),var(--line) 0)
+}
+#remaining { color:var(--tone); font-size:34px; letter-spacing:-.05em; line-height:1.25 }
+#timer-caption { font-size:10px }
+#assessment-preview h2 svg { color:var(--accent); width:19px; height:19px }
+#preview-readings { display:grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:16px 0 }
+#preview-readings>div { padding:0 18px; color:var(--sub); font-size:11px }
+#preview-readings>div+div { border-left:1px solid var(--edge) }
+#preview-readings b { font-size:24px; color:var(--tone); letter-spacing:-.04em; font-weight:700 }
+#preview-readings h3 { font-size:11px }
+#assessment-guide h3 { color:var(--tone); margin-bottom:5px }
+#assessment-guide>p { border-top:1px solid var(--edge); padding-top:12px; font-size:12px }
+.guide-grid { gap:28px }
+.download-actions { flex-wrap:wrap }
+.download-actions a,.download-actions button { min-height:36px; padding:7px 12px }
+.download-actions a[href$=".pdf"] { color:var(--accent) }
+#cancel-check h2 { margin-bottom:12px }
+#cancel-check form { margin-top:18px; flex-wrap:wrap; justify-content:flex-end }
+.cancel-action { background:var(--red); border-color:var(--red); color:var(--base) }
+
+/* Accepted values and analysis share the same layout in history and live view. */
+#assessment-archive { width:min(1050px,95vw) }
+#assessment-list { display:grid; gap:16px; padding-top:16px }
+#assessment-list>article { padding:14px; display:grid; gap:10px; background:var(--base); border-radius:8px; min-width:0; overflow-wrap:anywhere }
+#assessment-list>article>p { color:var(--muted) }
+#assessment-list section { margin-top:6px }
+.report-overview { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px }
+.report-overview strong { font-size:clamp(18px,2vw,26px); color:var(--accent); overflow-wrap:anywhere }
+.report-overview p { grid-column:1/-1; border-top:1px solid var(--edge); padding-top:10px }
+.report-table { min-width:0; padding-bottom:14px }
+.report-table>div { overflow:auto; margin-top:10px }
+.report-table th,.report-table td { padding:10px 8px; white-space:nowrap }
+.report-table tbody th { text-transform:none; color:var(--text); background:var(--panel) }
+.report-table th:first-child { position:sticky; left:0; border-right:1px solid var(--edge) }
+.report-table td:last-child { color:var(--text) }
+.report-notes ul { margin:8px 0 0; padding-left:18px }
+.report-notes li::marker { color:var(--accent) }
+.report-notes li+li { margin-top:4px }
+.report-notes.attention { border-left:3px solid var(--amber) }
+.attention h3,.attention li::marker { color:var(--amber) }
+.attention li { color:var(--text) }
+
+@media(max-width:880px) {
+  .sample-fields { grid-template-columns:1fr 1fr }
+  .stage { gap:12px; padding:12px }
+  .stage>div { font-size:12px }
+  #preview-readings>div { padding-inline:10px }
+  #preview-readings b { font-size:19px }
+}
+@media(max-width:760px) {
+  .workspace { gap:18px }
+  .workspace-bar { flex-wrap:wrap; border:0; padding-bottom:0; gap:14px }
+  .workspace-bar nav { width:100%; justify-content:space-around; border-bottom:1px solid var(--edge); gap:8px }
+  .workspace-bar nav button { font-size:12px; gap:6px }
+  .workspace-bar nav button[aria-pressed=true]::after { bottom:-1px }
+  .workspace-bar .source { width:100% }
+  #assessment-history { padding-inline:8px; font-size:11px }
+  .sample-fields { gap:10px }
+  .sample-fields label { font-size:10px; letter-spacing:0 }
+  .sample-fields input { font-size:15px; height:41px; padding:8px }
+  .assessment-status { font-size:11px; align-items:flex-start }
+  .assessment-row { gap:12px }
+  .stage { flex-direction:column; align-items:stretch; gap:10px }
+  .stage ol { max-width:100% }
+  .stage li { width:24px; height:24px; font-size:11px }
+  .stage>div { justify-content:center }
+  .capture { flex-direction:column; gap:14px; align-items:stretch }
+  .capture-actions { min-width:0 }
+  .guide-grid { grid-template-columns:1fr; gap:14px }
+  #preview-readings { grid-auto-flow:row; grid-auto-columns:auto; grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:12px; padding-block:12px }
+  #preview-readings:has(>div[hidden]) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #preview-readings>div:nth-child(4) { border:0 }
+  #preview-readings b { font-size:18px }
+  .report-overview { grid-template-columns:1fr 1fr }
+  .report-overview>div:first-child { grid-column:1/-1 }
+  .report-table th,.report-table td { font-size:11px }
+}
+@media(max-width:540px) {
+  .workspace-bar nav button { font-size:11px }
+  #field-view .primary { width:100% }
+  #assessment-setup .assessment-row { margin-top:10px }
+  #field-view .assessment-row p { font-size:12px }
+  #assessment-title { font-size:13px }
+  #assessment-title .variety { display:none }
+  .stage { padding:10px 7px }
+  .stage>div { gap:4px }
+  #assessment-timer { width:104px; height:104px }
+  #remaining { font-size:29px }
+  #assessment-archive { padding:10px }
+  #assessment-list>article { padding:10px }
+  .report-table { padding:10px }
+  .download-actions { gap:6px }
+  #field-view .download-actions { width:100% }
+  #field-view .download-actions a { flex:1 }
+  #preview-readings>div { padding-inline:8px; font-size:10px }
+}
+@media(max-width:360px) {
+  .workspace-bar nav button svg { display:none }
+  .stage>div { font-size:11px }
+  .stage li { height:21px; width:21px }
+}
+@media print {
+  .workspace-bar,#assessment-history,.download-actions,#assessment-end,#assessment-setup,#capture { display:none!important }
+  .workspace { display:block }
+  .report-table>div { overflow:visible }
+  .report-table th,.report-table td { font-size:9px; padding:5px }
+}

@@ -10,3 +10,18 @@ build/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local dashboard configuration, session records and generated files
+.env
+.env.*
+!.env.example
+**/secrets.h
+node_modules/
+data/
+firmware/verified/
+tmp/
+output/
+*.log
+*.db
+*.db-shm
+*.db-wal
